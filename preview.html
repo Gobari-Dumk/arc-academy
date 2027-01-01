@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ARC — The science of becoming</title>
+<!-- Single-file preview of the ARC landing page. Open directly in a browser. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = { theme: { extend: {
+  colors: {
+    obsidian: { DEFAULT: "#171916", soft: "#22251F" },
+    ivory: { DEFAULT: "#F4F3EE", dim: "#ECEAE2" },
+    sage: { DEFAULT: "#A4A58D", deep: "#7E8069" },
+    stone: { DEFAULT: "#C9BDAA", deep: "#A89B85" },
+    ash: { DEFAULT: "#85867E", deep: "#5F605A" }
+  },
+  fontFamily: {
+    heading: ["Manrope", "system-ui", "sans-serif"],
+    sans: ["Inter", "system-ui", "sans-serif"],
+    mono: ["'JetBrains Mono'", "ui-monospace", "monospace"]
+  }
+} } };
+</script>
+<style>
+  html { scroll-behavior: smooth; } body { overflow-x: clip; }
+  ::selection { background: #a4a58d; color: #171916; }
+  .grain { position: relative; }
+  .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.4'/></svg>"); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); } .chev { transition: transform .3s ease; }
+  :focus-visible { outline: 2px solid #7e8069; outline-offset: 3px; }
+</style>
+</head>
+<body class="bg-ivory font-sans text-obsidian antialiased">
+
+<!-- 01 · NAVIGATION -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <nav class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6 lg:px-10">
+    <a href="#top" class="font-heading text-xl font-extrabold tracking-tight">ARC<span class="text-sage-deep">.</span></a>
+    <div class="hidden items-center gap-10 lg:flex">
+      <ul class="flex items-center gap-8 text-sm">
+        <li><a href="#curriculum" class="text-obsidian/65 hover:text-obsidian transition-colors">Curriculum</a></li>
+        <li><a href="#method" class="text-obsidian/65 hover:text-obsidian transition-colors">Our Method</a></li>
+        <li><a href="#evidence" class="text-obsidian/65 hover:text-obsidian transition-colors">Evidence</a></li>
+        <li><a href="#intro" class="text-obsidian/65 hover:text-obsidian transition-colors">About</a></li>
+      </ul>
+      <a href="#pricing" class="inline-flex h-10 items-center bg-obsidian px-5 text-sm font-medium text-ivory hover:bg-obsidian-soft transition-colors">Explore ARC</a>
+    </div>
+    <button id="menuBtn" class="flex h-10 w-10 items-center justify-center lg:hidden" aria-label="Toggle menu">
+      <svg id="menuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+</header>
+<div id="mobileMenu" class="fixed inset-0 top-16 z-40 hidden flex-col bg-ivory px-6 pt-10 lg:hidden">
+  <a href="#curriculum" class="mm block border-b border-obsidian/10 py-4 font-heading text-3xl font-bold">Curriculum</a>
+  <a href="#method" class="mm block border-b border-obsidian/10 py-4 font-heading text-3xl font-bold">Our Method</a>
+  <a href="#evidence" class="mm block border-b border-obsidian/10 py-4 font-heading text-3xl font-bold">Evidence</a>
+  <a href="#intro" class="mm block border-b border-obsidian/10 py-4 font-heading text-3xl font-bold">About</a>
+  <a href="#pricing" class="mm mt-10 inline-flex h-12 items-center justify-center bg-obsidian text-sm font-medium text-ivory">Explore ARC</a>
+</div>
+
+<main>
+<!-- 02 · HERO -->
+<section id="top" class="pt-16">
+  <div class="mx-auto grid w-full max-w-7xl gap-12 px-6 pb-20 pt-16 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10 lg:pb-28 lg:pt-24">
+    <div class="lg:col-span-6">
+      <p class="reveal font-mono text-[11px] uppercase tracking-[0.3em] text-sage-deep">The Aesthetic Development Academy</p>
+      <h1 class="reveal mt-7 font-heading text-[2.6rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.2rem]" style="transition-delay:.1s">Become the most <span class="text-ash">developed</span> version of yourself.</h1>
+      <p class="reveal mt-7 max-w-lg text-lg leading-relaxed text-obsidian/70" style="transition-delay:.2s">A comprehensive education in facial aesthetics, physique development, nutrition, grooming and the science of physical self-improvement.</p>
+      <div class="reveal mt-9 flex flex-wrap items-center gap-5" style="transition-delay:.3s">
+        <a href="#curriculum" class="inline-flex h-12 items-center gap-2 bg-obsidian px-7 text-sm font-medium text-ivory hover:bg-obsidian-soft transition-colors">Explore the curriculum
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#method" class="group inline-flex items-center gap-2 text-sm font-medium text-obsidian/75 hover:text-obsidian transition-colors">Discover our methodology <span class="transition-transform group-hover:translate-x-1">→</span></a>
+      </div>
+      <div class="reveal mt-14 max-w-md" style="transition-delay:.4s">
+        <div id="stages" class="flex items-center gap-8 border-t border-obsidian/15 pt-5">
+          <div class="flex items-center gap-2.5 transition-opacity duration-500" data-stage><span class="h-1.5 w-1.5 rounded-full bg-obsidian/30"></span><span class="font-mono text-[11px] uppercase tracking-[0.18em]">01 Understand</span></div>
+          <div class="flex items-center gap-2.5 transition-opacity duration-500" data-stage><span class="h-1.5 w-1.5 rounded-full bg-obsidian/30"></span><span class="font-mono text-[11px] uppercase tracking-[0.18em]">02 Develop</span></div>
+          <div class="flex items-center gap-2.5 transition-opacity duration-500" data-stage><span class="h-1.5 w-1.5 rounded-full bg-obsidian/30"></span><span class="font-mono text-[11px] uppercase tracking-[0.18em]">03 Refine</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal lg:col-span-6" style="transition-delay:.25s">
+      <figure class="grain relative h-full min-h-[440px] overflow-hidden border border-obsidian/15 bg-[#E7E3D8] lg:min-h-[560px]">
+        <svg viewBox="0 0 360 480" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <g stroke="#85867E" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.6">
+            <line x1="48" y1="130" x2="316" y2="130"/><line x1="48" y1="208" x2="316" y2="208"/>
+            <line x1="48" y1="308" x2="316" y2="308"/><line x1="48" y1="394" x2="316" y2="394"/>
+          </g>
+          <g font-family="'JetBrains Mono', monospace" font-size="9" fill="#85867E">
+            <text x="322" y="134">I</text><text x="322" y="212">II</text><text x="322" y="312">III</text><text x="322" y="398">IV</text>
+          </g>
+          <line x1="114" y1="96" x2="114" y2="420" stroke="#85867E" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.5"/>
+          <g fill="none" stroke="#171916" stroke-width="2" stroke-linecap="round" opacity="0.85">
+            <path d="M236 52 C168 48 128 96 124 152 C121 196 136 224 130 248 C126 265 112 272 114 284 C116 295 132 294 136 308 C139 320 128 328 134 338 C141 347 158 344 162 358 C165 370 158 384 176 394 C190 401 206 394 214 406 C232 428 246 440 252 480"/>
+            <path d="M236 52 C288 66 310 116 306 168 C303 214 288 246 292 288 C295 322 288 368 268 480"/>
+            <path d="M138 192 C154 182 178 182 196 190"/>
+            <path d="M150 208 C160 202 174 202 184 208" opacity="0.7"/>
+            <path d="M236 236 C252 230 260 244 252 262 C246 274 236 276 230 268" opacity="0.7"/>
+          </g>
+          <g stroke="#171916" stroke-width="0.8" opacity="0.16">
+            <path d="M186 296 L216 326"/><path d="M178 312 L206 340"/><path d="M172 330 L198 356"/>
+            <path d="M236 396 L262 424"/><path d="M228 416 L254 444"/><path d="M220 438 L246 466"/>
+            <path d="M262 120 L292 150"/><path d="M270 146 L298 176"/>
+          </g>
+          <g fill="none" stroke="#171916" stroke-width="1" opacity="0.6">
+            <circle cx="114" cy="130" r="3"/><circle cx="114" cy="208" r="3"/><circle cx="114" cy="308" r="3"/><circle cx="114" cy="394" r="3"/>
+          </g>
+        </svg>
+        <figcaption class="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-obsidian/15 bg-ivory/80 px-5 py-3 backdrop-blur-sm">
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-obsidian/60">Fig. 01 — Study of proportion</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-obsidian/40">Reference: facial thirds</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="border-y border-obsidian/10">
+    <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-10 gap-y-3 px-6 py-5 lg:px-10">
+      <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-obsidian/55">Evidence-informed</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-obsidian/55">Ten disciplines</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-obsidian/55">One structured curriculum</span>
+      <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-obsidian/55">One-time access</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · BRAND INTRODUCTION -->
+<section id="intro" class="scroll-mt-16 bg-white">
+  <div class="mx-auto grid w-full max-w-7xl gap-14 px-6 py-24 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-10 lg:py-32">
+    <div class="lg:col-span-6">
+      <div class="reveal">
+        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage-deep">02 — The premise</p>
+        <h2 class="mt-6 font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Beyond trends.<br/>Beyond temporary fixes.</h2>
+        <p class="mt-7 max-w-lg text-lg leading-relaxed text-obsidian/70">Physical development is more complex than internet trends suggest. ARC brings together the science, principles and practical disciplines behind aesthetic development into one structured learning experience.</p>
+      </div>
+      <ul class="reveal mt-12 space-y-4 border-t border-obsidian/15" style="transition-delay:.15s">
+        <li class="flex items-baseline gap-5 border-b border-obsidian/15 py-4"><span class="font-mono text-xs text-sage-deep">01</span><span class="font-medium">Understand the fundamentals.</span></li>
+        <li class="flex items-baseline gap-5 border-b border-obsidian/15 py-4"><span class="font-mono text-xs text-sage-deep">02</span><span class="font-medium">Evaluate the evidence.</span></li>
+        <li class="flex items-baseline gap-5 border-b border-obsidian/15 py-4"><span class="font-mono text-xs text-sage-deep">03</span><span class="font-medium">Develop sustainably.</span></li>
+      </ul>
+      <a href="#method" class="reveal mt-8 inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-obsidian/60 hover:text-obsidian transition-colors" style="transition-delay:.25s">Read our methodology →</a>
+    </div>
+    <div class="reveal lg:col-span-5 lg:col-start-8" style="transition-delay:.2s">
+      <figure class="grain relative aspect-[4/5] overflow-hidden border border-obsidian/15 bg-[#E7E3D8]">
+        <svg viewBox="0 0 360 450" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <ellipse cx="180" cy="200" rx="92" ry="122" fill="none" stroke="#171916" stroke-width="1.6" opacity="0.8"/>
+          <line x1="180" y1="60" x2="180" y2="356" stroke="#85867E" stroke-width="0.7" stroke-dasharray="3 5"/>
+          <g stroke="#85867E" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.65">
+            <line x1="70" y1="128" x2="290" y2="128"/><line x1="70" y1="200" x2="290" y2="200"/>
+            <line x1="70" y1="268" x2="290" y2="268"/><line x1="70" y1="322" x2="290" y2="322"/>
+          </g>
+          <g fill="none" stroke="#171916" stroke-width="1.6" opacity="0.8">
+            <path d="M138 178 Q154 168 170 178"/><path d="M190 178 Q206 168 222 178"/>
+            <path d="M154 292 Q180 304 206 292"/>
+          </g>
+          <path d="M180 190 L176 258 Q180 264 186 258" fill="none" stroke="#171916" stroke-width="1.4" opacity="0.75"/>
+          <circle cx="180" cy="200" r="150" fill="none" stroke="#7E8069" stroke-width="0.9" stroke-dasharray="1 6"/>
+          <text x="180" y="416" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#7E8069" text-anchor="middle" letter-spacing="2">CANON 1 : 1.618</text>
+        </svg>
+        <figcaption class="absolute inset-x-0 bottom-0 border-t border-obsidian/15 bg-ivory/80 px-5 py-3 backdrop-blur-sm">
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-obsidian/60">Fig. 02 — Frontal canon study</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · CURRICULUM -->
+<section id="curriculum" class="scroll-mt-16">
+  <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+    <div class="reveal">
+      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage-deep">03 — The curriculum</p>
+      <h2 class="mt-6 max-w-2xl font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">A complete education in self-development.</h2>
+      <p class="mt-5 text-lg text-obsidian/70">Ten interconnected disciplines. One comprehensive framework.</p>
+    </div>
+    <div id="disciplineGrid" class="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12"></div>
+  </div>
+</section>
+
+<!-- 05 · THE ARC METHOD -->
+<section id="method" class="scroll-mt-16 bg-obsidian text-ivory">
+  <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+    <div class="reveal">
+      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage">04 — The ARC method</p>
+      <h2 class="mt-6 max-w-2xl font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Knowledge before intervention.</h2>
+      <p class="mt-5 max-w-xl text-lg text-ivory/60">Every discipline follows the same disciplined loop — understanding first, action second.</p>
+    </div>
+    <div class="mt-16 hidden lg:grid lg:grid-cols-4 lg:gap-8 relative">
+      <div class="absolute inset-x-0 top-[5px] h-px bg-ivory/15"></div>
+      <div class="reveal relative pr-6"><span class="relative block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="mt-6 font-mono text-xs tracking-[0.25em] text-sage">01</p><h3 class="mt-3 font-heading text-2xl font-bold tracking-tight">Discover</h3><p class="mt-3 text-sm leading-relaxed text-ivory/60">Understand the underlying biology and fundamentals.</p></div>
+      <div class="reveal relative pr-6" style="transition-delay:.13s"><span class="relative block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="mt-6 font-mono text-xs tracking-[0.25em] text-sage">02</p><h3 class="mt-3 font-heading text-2xl font-bold tracking-tight">Analyse</h3><p class="mt-3 text-sm leading-relaxed text-ivory/60">Evaluate claims, research and individual variation.</p></div>
+      <div class="reveal relative pr-6" style="transition-delay:.26s"><span class="relative block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="mt-6 font-mono text-xs tracking-[0.25em] text-sage">03</p><h3 class="mt-3 font-heading text-2xl font-bold tracking-tight">Develop</h3><p class="mt-3 text-sm leading-relaxed text-ivory/60">Apply evidence-informed principles and sustainable habits.</p></div>
+      <div class="reveal relative pr-6" style="transition-delay:.39s"><span class="relative block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="mt-6 font-mono text-xs tracking-[0.25em] text-sage">04</p><h3 class="mt-3 font-heading text-2xl font-bold tracking-tight">Refine</h3><p class="mt-3 text-sm leading-relaxed text-ivory/60">Track progress, reassess and improve over time.</p></div>
+    </div>
+    <div class="mt-12 border-l border-ivory/15 pl-8 lg:hidden">
+      <div class="reveal relative pb-10"><span class="absolute -left-[37px] top-1 block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="font-mono text-xs tracking-[0.25em] text-sage">01</p><h3 class="mt-2 font-heading text-xl font-bold">Discover</h3><p class="mt-2 text-sm text-ivory/60">Understand the underlying biology and fundamentals.</p></div>
+      <div class="reveal relative pb-10"><span class="absolute -left-[37px] top-1 block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="font-mono text-xs tracking-[0.25em] text-sage">02</p><h3 class="mt-2 font-heading text-xl font-bold">Analyse</h3><p class="mt-2 text-sm text-ivory/60">Evaluate claims, research and individual variation.</p></div>
+      <div class="reveal relative pb-10"><span class="absolute -left-[37px] top-1 block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="font-mono text-xs tracking-[0.25em] text-sage">03</p><h3 class="mt-2 font-heading text-xl font-bold">Develop</h3><p class="mt-2 text-sm text-ivory/60">Apply evidence-informed principles and sustainable habits.</p></div>
+      <div class="reveal relative"><span class="absolute -left-[37px] top-1 block h-[11px] w-[11px] rounded-full bg-sage ring-4 ring-obsidian"></span><p class="font-mono text-xs tracking-[0.25em] text-sage">04</p><h3 class="mt-2 font-heading text-xl font-bold">Refine</h3><p class="mt-2 text-sm text-ivory/60">Track progress, reassess and improve over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · EVIDENCE FILES -->
+<section id="evidence" class="scroll-mt-16 bg-white">
+  <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="reveal lg:col-span-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage-deep">05 — The evidence files</p>
+        <h2 class="mt-6 font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Not everything trending is worth following.</h2>
+        <p class="mt-6 text-lg leading-relaxed text-obsidian/70">The internet is full of aesthetic claims, experimental practices and conflicting information. ARC examines controversial topics through scientific evidence, biological mechanisms and risk assessment.</p>
+        <button id="evidenceCta" class="mt-8 inline-flex h-12 items-center gap-2 bg-obsidian px-7 text-sm font-medium text-ivory hover:bg-obsidian-soft transition-colors">Explore the evidence
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <p id="evidenceNote" class="mt-4 hidden max-w-sm border border-dashed border-obsidian/30 p-4 font-mono text-[11px] uppercase tracking-[0.15em] text-obsidian/55">Demo — the full Evidence Files ship with the platform. Expand a topic to read its assessment.</p>
+      </div>
+      <div class="reveal lg:col-span-7" style="transition-delay:.15s">
+        <div id="evidenceList" class="border-t border-obsidian/15"></div>
+        <p class="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-obsidian/40">Educational overviews — not medical advice. Full reviews with citations ship with the platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · WHAT MAKES ARC DIFFERENT -->
+<section id="different" class="scroll-mt-16">
+  <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+    <div class="reveal">
+      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage-deep">06 — What makes ARC different</p>
+      <h2 class="mt-6 max-w-2xl font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">An informed approach to physical development.</h2>
+    </div>
+    <div class="mt-14 border-t border-obsidian/15">
+      <div class="reveal grid gap-2 border-b border-obsidian/15 py-7 hover:bg-white/70 transition-colors sm:grid-cols-[80px_1fr_1.2fr] sm:items-baseline sm:gap-8"><span class="font-mono text-sm text-sage-deep">01</span><h3 class="font-heading text-xl font-bold tracking-tight">Evidence first</h3><p class="text-sm leading-relaxed text-obsidian/70">Distinguish scientific consensus, emerging research and unsupported claims.</p></div>
+      <div class="reveal grid gap-2 border-b border-obsidian/15 py-7 hover:bg-white/70 transition-colors sm:grid-cols-[80px_1fr_1.2fr] sm:items-baseline sm:gap-8"><span class="font-mono text-sm text-sage-deep">02</span><h3 class="font-heading text-xl font-bold tracking-tight">Holistic development</h3><p class="text-sm leading-relaxed text-obsidian/70">Understand how nutrition, sleep, training, skincare and grooming interact.</p></div>
+      <div class="reveal grid gap-2 border-b border-obsidian/15 py-7 hover:bg-white/70 transition-colors sm:grid-cols-[80px_1fr_1.2fr] sm:items-baseline sm:gap-8"><span class="font-mono text-sm text-sage-deep">03</span><h3 class="font-heading text-xl font-bold tracking-tight">Individual variation</h3><p class="text-sm leading-relaxed text-obsidian/70">Recognise the influence of genetics, anatomy, age and environment.</p></div>
+      <div class="reveal grid gap-2 border-b border-obsidian/15 py-7 hover:bg-white/70 transition-colors sm:grid-cols-[80px_1fr_1.2fr] sm:items-baseline sm:gap-8"><span class="font-mono text-sm text-sage-deep">04</span><h3 class="font-heading text-xl font-bold tracking-tight">Practical education</h3><p class="text-sm leading-relaxed text-obsidian/70">Turn complex information into structured, understandable lessons.</p></div>
+      <div class="reveal grid gap-2 border-b border-obsidian/15 py-7 hover:bg-white/70 transition-colors sm:grid-cols-[80px_1fr_1.2fr] sm:items-baseline sm:gap-8"><span class="font-mono text-sm text-sage-deep">05</span><h3 class="font-heading text-xl font-bold tracking-tight">Sustainable progress</h3><p class="text-sm leading-relaxed text-obsidian/70">Prioritise long-term health and realistic development over extreme interventions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · COURSE PREVIEW -->
+<section id="preview" class="scroll-mt-16 border-y border-obsidian/10 bg-ivory-dim/60">
+  <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage-deep">07 — The learning experience</p>
+      <h2 class="mt-6 font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">A preview of the student interface.</h2>
+      <p class="mt-5 text-lg text-obsidian/70">Structured modules, tracked progress and knowledge checks — one calm place for the whole curriculum.</p>
+    </div>
+    <div class="reveal mt-14" style="transition-delay:.15s">
+      <div class="overflow-hidden rounded-sm border border-obsidian/15 bg-white shadow-[0_30px_80px_-40px_rgba(23,25,22,0.35)]">
+        <div class="flex items-center justify-between border-b border-obsidian/10 bg-obsidian px-5 py-3">
+          <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-ivory/20"></span><span class="h-2.5 w-2.5 rounded-full bg-ivory/20"></span><span class="h-2.5 w-2.5 rounded-full bg-ivory/20"></span></div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">app.arc.academy — interface preview</span>
+        </div>
+        <div class="grid lg:grid-cols-[220px_1fr_280px]">
+          <aside class="hidden border-r border-obsidian/10 p-6 lg:block">
+            <p class="font-heading text-lg font-extrabold">ARC<span class="text-sage-deep">.</span></p>
+            <div class="mt-8 space-y-1 text-sm">
+              <p class="rounded-sm bg-obsidian px-3 py-2 text-ivory">Dashboard</p>
+              <p class="px-3 py-2 text-obsidian/60">Curriculum</p>
+              <p class="px-3 py-2 text-obsidian/60">Evidence Files</p>
+              <p class="px-3 py-2 text-obsidian/60">Resources</p>
+            </div>
+            <div class="mt-10 border-t border-obsidian/10 pt-4">
+              <p class="font-mono text-[10px] uppercase tracking-[0.15em] text-obsidian/45">Overall progress</p>
+              <div class="mt-2 h-1 w-full bg-obsidian/10"><div class="h-full w-[12%] bg-obsidian"></div></div>
+              <p class="mt-2 font-mono text-[11px] text-obsidian/55">12 / 96 modules</p>
+            </div>
+          </aside>
+          <div class="p-6 lg:p-8">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sage-deep">Continue learning</p>
+            <div class="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+              <h3 class="font-heading text-2xl font-bold tracking-tight">Facial Aesthetics</h3>
+              <p class="font-mono text-xs text-obsidian/55">3 / 8 modules completed</p>
+            </div>
+            <div class="mt-3 h-1 w-full bg-obsidian/10"><div class="h-full w-[37.5%] bg-obsidian"></div></div>
+            <ul class="mt-6 space-y-1 text-sm">
+              <li class="flex items-center justify-between border border-obsidian/10 px-4 py-3"><span class="text-obsidian/50 line-through">Facial thirds &amp; proportion</span><span class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-sage-deep"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Done</span></li>
+              <li class="flex items-center justify-between border border-obsidian/10 px-4 py-3"><span class="text-obsidian/50 line-through">Skeletal structure basics</span><span class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-sage-deep"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Done</span></li>
+              <li class="flex items-center justify-between border border-obsidian/10 px-4 py-3"><span class="text-obsidian/50 line-through">Soft tissue &amp; harmony</span><span class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-sage-deep"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Done</span></li>
+              <li class="flex items-center justify-between border border-obsidian bg-ivory px-4 py-3"><span class="text-obsidian/85">Frontal analysis protocol</span><span class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21"/></svg>Current</span></li>
+              <li class="flex items-center justify-between border border-obsidian/10 px-4 py-3"><span class="text-obsidian/85">Profile &amp; three-quarter view</span><span class="font-mono text-[10px] uppercase tracking-wider text-obsidian/40">Locked</span></li>
+            </ul>
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <div class="border border-obsidian/10 p-4"><p class="text-sm font-medium">Nutrition Maxxing</p><p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-obsidian/45">Not started</p><div class="mt-3 h-1 w-full bg-obsidian/10"></div></div>
+              <div class="border border-obsidian/10 p-4"><p class="text-sm font-medium">Physique Maxxing</p><p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-obsidian/45">Not started</p><div class="mt-3 h-1 w-full bg-obsidian/10"></div></div>
+            </div>
+          </div>
+          <aside class="hidden border-l border-obsidian/10 p-6 lg:block">
+            <p class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-obsidian/55">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              Learning library
+            </p>
+            <ul class="mt-4 space-y-2.5 text-sm text-obsidian/70">
+              <li class="border-b border-obsidian/10 pb-2.5">Transcripts</li>
+              <li class="border-b border-obsidian/10 pb-2.5">Annotated diagrams</li>
+              <li class="border-b border-obsidian/10 pb-2.5">Reference library</li>
+              <li class="border-b border-obsidian/10 pb-2.5">Worksheets</li>
+            </ul>
+            <p class="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-obsidian/55">Knowledge checks</p>
+            <ul class="mt-4 space-y-2.5 text-sm text-obsidian/70">
+              <li class="flex justify-between border-b border-obsidian/10 pb-2.5"><span>Module 1 check</span><span class="font-mono text-[10px] uppercase tracking-wider text-sage-deep">Passed</span></li>
+              <li class="flex justify-between border-b border-obsidian/10 pb-2.5"><span>Module 2 check</span><span class="font-mono text-[10px] uppercase tracking-wider text-sage-deep">Passed</span></li>
+              <li class="flex justify-between border-b border-obsidian/10 pb-2.5"><span>Module 4 check</span><span class="font-mono text-[10px] uppercase tracking-wider text-obsidian/40">Upcoming</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+      <p class="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-obsidian/40">Visual demonstration with sample data — not a functional student portal</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · PRICING -->
+<section id="pricing" class="scroll-mt-16">
+  <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+    <div class="reveal mx-auto max-w-xl text-center">
+      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage-deep">08 — Enrollment</p>
+      <h2 class="mt-6 font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">One academy. Every discipline.</h2>
+      <p class="mt-5 text-lg text-obsidian/70">Get access to the complete ARC educational curriculum with a single payment.</p>
+    </div>
+    <div class="reveal mx-auto mt-14 max-w-3xl" style="transition-delay:.15s">
+      <div class="grid overflow-hidden border border-obsidian bg-white md:grid-cols-[1fr_1.25fr]">
+        <div class="flex flex-col justify-between bg-obsidian p-8 text-ivory lg:p-10">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-ivory/50">One-time payment</p>
+            <p class="mt-5 flex items-baseline gap-2"><span class="font-heading text-6xl font-extrabold tracking-tight">$25</span><span class="font-mono text-sm text-ivory/50">USD</span></p>
+            <p class="mt-4 text-sm leading-relaxed text-ivory/60">Full access to the complete curriculum. No subscription.</p>
+          </div>
+          <button id="pricingCta" class="mt-10 inline-flex h-12 w-full items-center justify-center bg-ivory text-sm font-semibold text-obsidian hover:bg-ivory-dim transition-colors">Get full access</button>
+        </div>
+        <div class="p-8 lg:p-10">
+          <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-obsidian/50">Included</p>
+          <ul class="mt-5 space-y-3.5 text-sm" id="includedList"></ul>
+        </div>
+      </div>
+      <p id="pricingNote" class="mx-auto mt-5 hidden max-w-md border border-dashed border-obsidian/30 p-4 text-center font-mono text-[11px] uppercase tracking-[0.15em] text-obsidian/55">Demo — checkout is not connected. ARC is a product concept; no payment is processed.</p>
+      <p class="mt-6 text-center text-xs leading-relaxed text-obsidian/50">Educational content only. ARC does not replace individual medical or professional advice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · FINAL CTA -->
+<section class="grain bg-obsidian text-ivory">
+  <div class="relative mx-auto flex w-full max-w-7xl flex-col items-center px-6 py-28 text-center lg:px-10 lg:py-36">
+    <div class="reveal">
+      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-sage">09 — Begin</p>
+      <h2 class="mt-7 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">Your development starts with understanding.</h2>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-ivory/60">Explore the science behind aesthetics, health and personal development.</p>
+      <a href="#pricing" class="group mt-11 inline-flex items-center gap-3 bg-ivory px-9 py-4 text-sm font-semibold text-obsidian hover:bg-ivory-dim transition-colors">Explore ARC — $25
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 11 · FOOTER -->
+<footer class="border-t border-ivory/10 bg-obsidian text-ivory">
+  <div class="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
+    <div>
+      <p class="font-heading text-2xl font-extrabold tracking-tight">ARC<span class="text-sage">.</span></p>
+      <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.3em] text-ivory/50">The science of becoming.</p>
+      <p class="mt-6 max-w-xs text-sm leading-relaxed text-ivory/45">An evidence-informed education in physical presentation and personal development.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-ivory/40">Navigation</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href="#curriculum" class="text-ivory/65 hover:text-ivory transition-colors">Curriculum</a></li>
+        <li><a href="#method" class="text-ivory/65 hover:text-ivory transition-colors">Our Method</a></li>
+        <li><a href="#evidence" class="text-ivory/65 hover:text-ivory transition-colors">Evidence Files</a></li>
+        <li><a href="#intro" class="text-ivory/65 hover:text-ivory transition-colors">About</a></li>
+        <li><a href="#evidence" class="text-ivory/65 hover:text-ivory transition-colors">FAQ</a></li>
+        <li><a href="mailto:hello@example.com" class="text-ivory/65 hover:text-ivory transition-colors">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-ivory/40">Legal — placeholders</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-ivory/45">
+        <li>Privacy Policy</li><li>Terms of Service</li><li>Educational Disclaimer</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ivory/10">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-2 px-6 py-6 font-mono text-[11px] uppercase tracking-[0.15em] text-ivory/40 sm:flex-row sm:justify-between lg:px-10">
+      <span>© 2026 ARC Education.</span>
+      <span>Product concept — landing page demonstration</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DISCIPLINES = [
+  { n: "01", name: "Facial Aesthetics", desc: "Anatomy, facial proportions, skeletal structure, soft tissue distribution and facial harmony.", span: "lg:col-span-7", tone: "obsidian" },
+  { n: "02", name: "Physique Maxxing", desc: "Muscle development, progressive overload, body composition, conditioning and recovery.", span: "lg:col-span-5", tone: "stone" },
+  { n: "03", name: "Nutrition Maxxing", desc: "Macronutrients, micronutrients, dietary quality, hydration and nutritional science.", span: "lg:col-span-5", tone: "sage" },
+  { n: "04", name: "Skin Maxxing", desc: "Skin biology, skincare ingredients, pigmentation, acne, sun protection and dermatological treatments.", span: "lg:col-span-7", tone: "line" },
+  { n: "05", name: "Hair Maxxing", desc: "Hair biology, scalp health, styling, hair loss and evidence-based treatments.", span: "lg:col-span-4", tone: "stone" },
+  { n: "06", name: "Grooming Maxxing", desc: "Eyebrows, facial hair, oral hygiene, fragrance and personal presentation.", span: "lg:col-span-4", tone: "obsidian" },
+  { n: "07", name: "Style Maxxing", desc: "Clothing proportions, colour theory, wardrobe construction and personal style.", span: "lg:col-span-4", tone: "sage" },
+  { n: "08", name: "Posture & Structural Health", desc: "Spinal mechanics, mobility, ergonomics, posture and musculoskeletal health.", span: "lg:col-span-4", tone: "line" },
+  { n: "09", name: "Advanced Aesthetics", desc: "Orthodontics, cosmetic procedures, facial development and critical evaluation of interventions.", span: "lg:col-span-4", tone: "stone" },
+  { n: "10", name: "Lifestyle & Mindset Maxxing", desc: "Sleep, consistency, confidence, habit development and sustainable self-improvement.", span: "lg:col-span-4", tone: "sage" }
+];
+const TONES = {
+  obsidian: { panel: "bg-obsidian", ink: "text-ivory", meta: "text-ivory/50", ghost: "text-ivory" },
+  stone: { panel: "bg-stone/35", ink: "text-obsidian", meta: "text-obsidian/55", ghost: "text-obsidian" },
+  sage: { panel: "bg-sage/25", ink: "text-obsidian", meta: "text-obsidian/55", ghost: "text-obsidian" },
+  line: { panel: "bg-white", ink: "text-obsidian", meta: "text-obsidian/55", ghost: "text-obsidian" }
+};
+document.getElementById("disciplineGrid").innerHTML = DISCIPLINES.map((d) => {
+  const t = TONES[d.tone];
+  const wide = d.span.includes("7");
+  return `<div class="reveal ${d.span}">
+    <article class="grain group relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden ${t.panel} ${t.ink} border border-obsidian/15 p-7 transition-all duration-300 hover:-translate-y-0.5 lg:p-9">
+      <span class="pointer-events-none absolute -bottom-12 -right-4 select-none font-heading font-extrabold leading-none transition-transform duration-500 group-hover:scale-105 ${t.ghost} ${wide ? "text-[13rem] opacity-[0.07]" : "text-[9rem] opacity-[0.08]"}">${d.n}</span>
+      <div class="relative">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs tracking-[0.2em] ${t.meta}">${d.n}</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] ${t.meta}">Discipline</span>
+        </div>
+        <h3 class="mt-14 font-heading text-2xl font-bold tracking-tight lg:text-[1.7rem]">${d.name}</h3>
+        <p class="mt-3 max-w-md text-sm leading-relaxed opacity-75">${d.desc}</p>
+      </div>
+      <div class="relative mt-10 flex items-center justify-between">
+        <span class="font-mono text-[10px] uppercase tracking-[0.2em] ${t.meta}">Syllabus coming soon</span>
+        <span class="flex h-9 w-9 items-center justify-center border border-current opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </div>
+    </article>
+  </div>`;
+}).join("");
+
+const TOPICS = [
+  { name: "Starvemaxxing", tags: ["BIOLOGY", "RISK"], verdict: "High risk — rejected",
+    summary: "Extreme caloric restriction framed as a shortcut to facial definition.",
+    assessment: "Severe energy restriction risks muscle loss, hormonal disruption, bone density reduction and disordered eating patterns. ARC documents these risks and teaches sustainable nutrition instead — this practice is never presented as a method." },
+  { name: "Bonesmashing", tags: ["BIOLOGY", "RISK", "RESEARCH"], verdict: "Dangerous — no supporting evidence",
+    summary: "Deliberately applying trauma to facial bones in the belief they will remodel favourably.",
+    assessment: "Adult facial bones do not adapt to intentional trauma in a controlled way. The practice carries risks of fracture, nerve damage and permanent asymmetry. Covered strictly as a documented hazard." },
+  { name: "Mewing", tags: ["EVIDENCE", "BIOLOGY"], verdict: "Limited evidence in adults",
+    summary: "Tongue-posture technique claimed to reshape the palate and jawline.",
+    assessment: "While tongue posture is relevant to orthodontic development in children, evidence for meaningful adult skeletal change is lacking. ARC presents the distinction between developmental and adult anatomy clearly." },
+  { name: "Jaw training", tags: ["EVIDENCE", "RISK"], verdict: "Limited evidence — joint risk",
+    summary: "Chewing devices and extreme resistance work targeting the masseters.",
+    assessment: "Muscle hypertrophy of the jaw is possible, but devices pose TMJ strain, dental damage and aesthetic trade-offs. Assessment focuses on risk-to-reward, not promotion." },
+  { name: "Facial exercises", tags: ["EVIDENCE", "RESEARCH"], verdict: "Mixed and limited",
+    summary: "Repetitive facial movement routines claimed to tone and lift.",
+    assessment: "Small studies show modest and inconsistent effects; repeated expression may contribute to dynamic lines. Presented with realistic expectations and methodological caveats." },
+  { name: "DIY aesthetic procedures", tags: ["RISK", "BIOLOGY"], verdict: "High risk — discouraged",
+    summary: "At-home versions of clinical procedures, from needling to injectables.",
+    assessment: "Infection, scarring, vascular injury and irreversible damage are documented outcomes. ARC teaches risk recognition, sterile-boundary awareness and when a concern requires a qualified clinician." },
+  { name: "Performance-enhancing drugs", tags: ["BIOLOGY", "RISK", "RESEARCH"], verdict: "Established effects — serious health risks",
+    summary: "Anabolic agents used to accelerate physique development.",
+    assessment: "Effects on muscle mass are well documented; so are cardiovascular, endocrine and psychological harms. ARC covers the pharmacology and risk profile for educational purposes only — never procurement or protocols." }
+];
+document.getElementById("evidenceList").innerHTML = TOPICS.map((t, i) => `
+  <details class="group border-b border-obsidian/15">
+    <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 transition-colors hover:bg-ivory/60">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-mono text-xs text-sage-deep">${String(i + 1).padStart(2, "0")}</span>
+          <h3 class="font-heading text-lg font-bold tracking-tight">${t.name}</h3>
+        </div>
+        <p class="mt-1.5 text-sm leading-relaxed text-obsidian/65">${t.summary}</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          ${t.tags.map((tag) => `<span class="border border-obsidian/20 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-obsidian/55">${tag}</span>`).join("")}
+        </div>
+      </div>
+      <svg class="chev mt-1 shrink-0 text-obsidian/50" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="pb-7 sm:pl-9">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-deep">Assessment — ${t.verdict}</p>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-obsidian/75">${t.assessment}</p>
+    </div>
+  </details>`).join("");
+
+const INCLUDED = ["All ten educational disciplines", "Structured course modules", "Written learning materials", "Scientific reference resources", "Knowledge checks", "Practical exercises", "Future curriculum updates (proposed)"];
+document.getElementById("includedList").innerHTML = INCLUDED.map((item) => `
+  <li class="flex items-start gap-3">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="mt-0.5 shrink-0 text-sage-deep"><path d="M20 6L9 17l-5-5"/></svg>
+    <span class="text-obsidian/85">${item}</span>
+  </li>`).join("");
+
+/* interactions */
+const nav = document.getElementById("nav");
+const onScroll = () => {
+  const s = window.scrollY > 8;
+  nav.classList.toggle("bg-ivory/90", s);
+  nav.classList.toggle("backdrop-blur", s);
+  nav.classList.toggle("border-b", s);
+  nav.classList.toggle("border-obsidian/10", s);
+};
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+let menuOpen = false;
+function setMenu(v) {
+  menuOpen = v;
+  mobileMenu.classList.toggle("hidden", !menuOpen);
+  mobileMenu.classList.toggle("flex", menuOpen);
+  document.body.style.overflow = menuOpen ? "hidden" : "";
+  document.getElementById("menuIcon").innerHTML = menuOpen
+    ? '<path d="M18 6L6 18M6 6l12 12"/>'
+    : '<path d="M3 6h18M3 12h18M3 18h18"/>';
+}
+menuBtn.addEventListener("click", () => setMenu(!menuOpen));
+mobileMenu.querySelectorAll(".mm").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+const stages = document.querySelectorAll("[data-stage]");
+let active = 0;
+function tick() {
+  stages.forEach((s, i) => {
+    s.style.opacity = i === active ? "1" : "0.3";
+    s.querySelector("span").className = `h-1.5 w-1.5 rounded-full transition-colors duration-500 ${i === active ? "bg-sage-deep" : "bg-obsidian/30"}`;
+  });
+  active = (active + 1) % stages.length;
+}
+tick();
+setInterval(tick, 2400);
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+document.getElementById("evidenceCta").addEventListener("click", () => {
+  document.getElementById("evidenceNote").classList.remove("hidden");
+});
+document.getElementById("pricingCta").addEventListener("click", () => {
+  document.getElementById("pricingNote").classList.remove("hidden");
+});
+</script>
+</body>
+</html>
